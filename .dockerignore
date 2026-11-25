@@ -1,0 +1,10 @@
+.git
+.tools
+.artifacts
+**/node_modules
+**/dist
+**/target
+**/data
+**/.env
+**/test-results
+**/playwright-report

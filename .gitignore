@@ -1,0 +1,16 @@
+.tools/
+.artifacts/
+.sites-runtime/
+/backend/src/main/resources/static/
+node_modules/
+dist/
+target/
+data/
+.env
+!.env.example
+*.log
+.idea/
+.vscode/
+test-results/
+playwright-report/
+.DS_Store
