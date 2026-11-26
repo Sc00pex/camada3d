@@ -56,6 +56,36 @@ Nesse modo, a aplicação fica em <http://localhost:8080> e o banco utiliza um v
 
 Para gerar um único arquivo executável com frontend e backend, execute `node scripts/build.mjs` na pasta principal. O arquivo será criado em `backend/target/camada3d-1.0.0.jar` e pode ser iniciado com `java -jar backend/target/camada3d-1.0.0.jar`.
 
+## Publicação no Railway
+
+O Dockerfile da raiz reúne React, API Spring Boot e Swagger em um único serviço. O arquivo `railway.json` configura a compilação com Docker e a verificação de saúde em `/actuator/health`. A publicação pode ser feita diretamente pelo painel, sem instalar plugins.
+
+1. Envie as alterações do projeto para o GitHub e entre no [Railway](https://railway.com) com sua conta GitHub.
+2. Crie um projeto e adicione um banco PostgreSQL. Nas referências abaixo, o serviço do banco se chama `Postgres`.
+3. No mesmo projeto, adicione um serviço a partir do repositório `Sc00pex/camada3d`. Autorize o acesso ao repositório privado quando solicitado e mantenha a raiz do repositório como diretório do serviço.
+4. Na aba **Variables** do serviço da aplicação, configure:
+
+   | Variável | Valor |
+   | --- | --- |
+   | `SPRING_PROFILES_ACTIVE` | `postgres` |
+   | `DB_HOST` | `${{Postgres.PGHOST}}` |
+   | `DB_PORT` | `${{Postgres.PGPORT}}` |
+   | `DB_NAME` | `${{Postgres.PGDATABASE}}` |
+   | `DATABASE_USERNAME` | `${{Postgres.PGUSER}}` |
+   | `DATABASE_PASSWORD` | `${{Postgres.PGPASSWORD}}` |
+   | `JWT_SECRET` | Uma chave aleatória com pelo menos 32 caracteres, definida apenas no painel |
+
+   Se o serviço do banco tiver outro nome, substitua `Postgres` nas referências. As variáveis do banco devem ser referenciadas pelo serviço da aplicação; não basta estarem definidas no próprio banco.
+
+5. Aplique as variáveis e faça o deploy. Em **Settings → Networking → Public Networking**, clique em **Generate Domain** e utilize a porta em que a aplicação iniciou, informada nos logs. O backend lê a variável `PORT` fornecida pelo ambiente.
+6. Confira o domínio gerado e os caminhos `/actuator/health` e `/swagger-ui.html`. Crie uma conta, cadastre um cliente e uma encomenda e confirme que os registros permanecem após um novo deploy. Depois, preencha os links de publicação abaixo.
+
+O frontend usa a API no mesmo domínio nesse modo. Os registros ficam no PostgreSQL, separado do sistema de arquivos temporário do serviço da aplicação.
+
+O Railway oferece um [teste com US$ 5 em créditos por até 30 dias](https://docs.railway.com/pricing/free-trial). O teste termina quando o prazo ou o crédito acaba. O [plano gratuito](https://docs.railway.com/pricing/free-plan) tem limite mensal de uso e pode interromper os serviços quando esse limite for atingido. Consulte o consumo no painel antes da apresentação.
+
+Referências: [Dockerfiles](https://docs.railway.com/builds/dockerfiles), [configuração de deploy](https://docs.railway.com/config-as-code/reference), [PostgreSQL](https://docs.railway.com/databases/postgresql) e [domínio público](https://docs.railway.com/networking/public-networking).
+
 ## Links
 
 - Repositório no GitHub: <https://github.com/Sc00pex/camada3d>.
