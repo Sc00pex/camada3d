@@ -14,7 +14,7 @@ Para acessar o sistema, abra o link da aplicação no navegador e crie uma conta
 - Kayann Leandro de Sá
 - Paulo Henrique da Silva Lage
 - Andre Luiz Dos Santos
-- Nantan Ulisses Moreira
+- Natan Ulisses Moreira
 
 ## Executar localmente
 
