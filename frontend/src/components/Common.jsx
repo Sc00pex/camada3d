@@ -8,7 +8,7 @@ import {
   DialogContent,
   DialogTitle,
 } from '@mui/material';
-import { PackageOpen, SearchX } from 'lucide-react';
+import { PackageOpen } from 'lucide-react';
 import { STATUSES } from '../utils';
 import { errorMessage } from '../api';
 import { useStore } from '../context/StoreContext';
@@ -48,12 +48,11 @@ export function DataGuard({ children }) {
     );
   return children;
 }
-export function EmptyState({ title, description, action, search = false }) {
-  const Icon = search ? SearchX : PackageOpen;
+export function EmptyState({ title, description, action }) {
   return (
     <div className="empty-state">
       <span className="empty-icon">
-        <Icon size={32} strokeWidth={1.4} />
+        <PackageOpen size={32} strokeWidth={1.4} />
       </span>
       <h3>{title}</h3>
       <p>{description}</p>

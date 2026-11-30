@@ -1,16 +1,14 @@
 import { useState } from 'react';
 import { NavLink, Outlet, Link, useNavigate } from 'react-router-dom';
 import { Button, IconButton } from '@mui/material';
-import { LayoutDashboard, Package, Users, LogOut, Plus, Menu, X, Printer } from 'lucide-react';
+import { Package, Users, LogOut, Plus, Menu, X, Printer } from 'lucide-react';
 import Brand from './Brand';
 import { useAuth } from '../context/AuthContext';
-import { useStore } from '../context/StoreContext';
-import { initials, isActive } from '../utils';
+import { initials } from '../utils';
 
 export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { user, logout } = useAuth();
-  const { orders } = useStore();
   const navigate = useNavigate();
   const signOut = () => {
     logout();
@@ -38,13 +36,9 @@ export default function Layout() {
         </IconButton>
         <span className="nav-caption">SUA LOJA</span>
         <nav aria-label="Navegação principal">
-          <NavLink to="/" end onClick={() => setMenuOpen(false)}>
-            <LayoutDashboard size={20} />
-            Visão geral
-          </NavLink>
           <NavLink to="/encomendas" onClick={() => setMenuOpen(false)}>
             <Package size={20} />
-            Encomendas<span className="nav-count">{orders.filter(isActive).length}</span>
+            Encomendas
           </NavLink>
           <NavLink to="/clientes" onClick={() => setMenuOpen(false)}>
             <Users size={20} />

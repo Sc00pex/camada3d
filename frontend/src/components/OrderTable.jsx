@@ -22,7 +22,7 @@ export function ObjectThumb({ material, color = '' }) {
     </span>
   );
 }
-export default function OrderTable({ orders, compact = false }) {
+export default function OrderTable({ orders }) {
   return (
     <div className="table-scroll">
       <table className="data-table order-table">
@@ -32,7 +32,7 @@ export default function OrderTable({ orders, compact = false }) {
             <th>Cliente</th>
             <th>Etapa</th>
             <th>Entrega</th>
-            {!compact && <th>Valor total</th>}
+            <th>Valor total</th>
             <th>
               <span className="sr-only">Ações</span>
             </th>
@@ -67,21 +67,19 @@ export default function OrderTable({ orders, compact = false }) {
                   {isLate(order) && <small>Atrasada</small>}
                 </span>
               </td>
-              {!compact && <td className="money-cell">{money(order.total)}</td>}
+              <td className="money-cell">{money(order.total)}</td>
               <td>
                 <div className="table-actions">
-                  {!compact && (
-                    <Tooltip title="Editar encomenda">
-                      <IconButton
-                        component={Link}
-                        to={`/encomendas/${order.id}/editar`}
-                        aria-label={`Editar ${order.title}`}
-                        size="small"
-                      >
-                        <Pencil size={17} />
-                      </IconButton>
-                    </Tooltip>
-                  )}
+                  <Tooltip title="Editar encomenda">
+                    <IconButton
+                      component={Link}
+                      to={`/encomendas/${order.id}/editar`}
+                      aria-label={`Editar ${order.title}`}
+                      size="small"
+                    >
+                      <Pencil size={17} />
+                    </IconButton>
+                  </Tooltip>
                   <Tooltip title="Ver detalhes">
                     <IconButton
                       component={Link}

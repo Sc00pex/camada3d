@@ -5,7 +5,7 @@ import br.com.camada3d.exception.BusinessException;
 import br.com.camada3d.model.*;
 import br.com.camada3d.repository.*;
 import java.math.BigDecimal;
-import java.util.*;
+import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,23 +25,10 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
-    public List<OrderResponse> list(
-        Long ownerId,
-        String search,
-        OrderStatus status,
-        Long clientId
-    ) {
-        String query = search == null ? "" : search.strip().toLowerCase(Locale.ROOT);
+    public List<OrderResponse> list(Long ownerId) {
         return orders
             .findByOwnerIdOrderByCreatedAtDesc(ownerId)
             .stream()
-            .filter(o -> status == null || o.getStatus() == status)
-            .filter(o -> clientId == null || o.getClient().getId().equals(clientId))
-            .filter(o ->
-                (o.getTitle() + " " + o.getClient().getName() + " " + o.getId())
-                    .toLowerCase(Locale.ROOT)
-                    .contains(query)
-            )
             .map(OrderResponse::from)
             .toList();
     }

@@ -24,12 +24,9 @@ public class ClientController {
     }
 
     @GetMapping
-    @Operation(summary = "Listar clientes, com busca opcional por nome, e-mail ou telefone")
-    public List<ClientResponse> list(
-        @AuthenticationPrincipal Long ownerId,
-        @RequestParam(required = false) String search
-    ) {
-        return service.list(ownerId, search);
+    @Operation(summary = "Listar os clientes da conta autenticada")
+    public List<ClientResponse> list(@AuthenticationPrincipal Long ownerId) {
+        return service.list(ownerId);
     }
 
     @GetMapping("/{id}")

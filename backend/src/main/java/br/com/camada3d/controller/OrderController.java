@@ -1,7 +1,6 @@
 package br.com.camada3d.controller;
 
 import br.com.camada3d.dto.OrderDtos.*;
-import br.com.camada3d.model.OrderStatus;
 import br.com.camada3d.service.OrderService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
@@ -27,15 +26,10 @@ public class OrderController {
     @GetMapping
     @Operation(
         summary = "Listar encomendas",
-        description = "Permite filtrar por texto, status e cliente. Retorna apenas os dados da conta autenticada."
+        description = "Retorna apenas as encomendas da conta autenticada."
     )
-    public List<OrderResponse> list(
-        @AuthenticationPrincipal Long ownerId,
-        @RequestParam(required = false) String search,
-        @RequestParam(required = false) OrderStatus status,
-        @RequestParam(required = false) Long clientId
-    ) {
-        return service.list(ownerId, search, status, clientId);
+    public List<OrderResponse> list(@AuthenticationPrincipal Long ownerId) {
+        return service.list(ownerId);
     }
 
     @GetMapping("/{id}")

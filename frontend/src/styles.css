@@ -168,16 +168,6 @@ p {
 .sidebar nav a.active svg {
   color: #ffad86;
 }
-.nav-count {
-  margin-left: auto;
-  font-size: 0.75rem;
-  min-width: 23px;
-  line-height: 23px;
-  text-align: center;
-  background: #ffffff13;
-  color: #dce7e7;
-  border-radius: 5px;
-}
 .sidebar-note {
   margin-top: auto;
   padding: 60px 15px 26px;
@@ -429,235 +419,6 @@ p {
 .page-alert {
   margin-bottom: 20px;
 }
-.dashboard-hero {
-  border: 1px solid #d8e5e3;
-  border-radius: 13px;
-  background: #e8f0ee;
-  min-height: 267px;
-  margin-bottom: 24px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-}
-.hero-copy {
-  padding: 30px 34px;
-  z-index: 1;
-  flex: 1;
-}
-.hero-label {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #5b7b76;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
-  font-weight: 650;
-}
-.hero-label > span {
-  display: block;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #729e8e;
-}
-.hero-copy h2 {
-  font-size: 2rem;
-  line-height: 1.22;
-  letter-spacing: -0.045em;
-  color: #254b48;
-  margin-top: 13px;
-  font-weight: 600;
-}
-.hero-copy p {
-  font-size: 0.875rem;
-  color: #66817a;
-  max-width: 390px;
-  line-height: 1.6;
-  margin: 11px 0 20px;
-}
-.hero-copy .MuiButton-root {
-  background: #2a5752;
-  font-size: 0.8125rem;
-  min-height: 38px;
-}
-.hero-printer {
-  position: relative;
-  width: 40%;
-  max-width: 400px;
-  align-self: stretch;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-right: 12px;
-}
-.hero-printer .printer-illustration {
-  position: relative;
-  width: 100%;
-  max-width: 335px;
-  z-index: 1;
-  margin-top: -15px;
-}
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  opacity: 0.25;
-  background-image:
-    linear-gradient(#b8cdc4 1px, transparent 1px),
-    linear-gradient(90deg, #b8cdc4 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse at center, black, transparent 70%);
-}
-.printer-label {
-  position: absolute;
-  bottom: 24px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #6c8981;
-  font-size: 0.75rem;
-  letter-spacing: 0.13em;
-  z-index: 2;
-}
-.printer-label span {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #6e9986;
-}
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 17px;
-  margin-bottom: 27px;
-}
-.stat-card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 20px 20px 18px;
-  min-width: 0;
-}
-.stat-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  color: #718185;
-  font-size: 0.8125rem;
-}
-.stat-card > strong {
-  display: block;
-  font-size: 1.85rem;
-  font-weight: 650;
-  letter-spacing: -0.05em;
-  margin-top: 13px;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-.stat-card > p {
-  font-size: 0.75rem;
-  color: #89979a;
-  margin-top: 9px;
-}
-.stat-icon {
-  display: grid;
-  place-items: center;
-  width: 33px;
-  height: 33px;
-  border-radius: 9px;
-  flex-shrink: 0;
-}
-.stat-icon.blue {
-  color: #557ea3;
-  background: #eff5fc;
-}
-.stat-icon.orange {
-  color: #d17a4f;
-  background: #fdf2ea;
-}
-.stat-icon.green {
-  color: #608d76;
-  background: #eef7f0;
-}
-.stat-icon.purple {
-  color: #8973a2;
-  background: #f5f1f9;
-}
-.upcoming-panel {
-  margin-bottom: 23px;
-}
-.production-panel {
-  margin-bottom: 23px;
-}
-.production-stages {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 15px;
-  padding: 0 25px 26px;
-}
-.production-stage {
-  display: flex;
-  flex-direction: column;
-  padding: 0 12px 0 0;
-  gap: 8px;
-  transition: opacity 0.2s;
-}
-.production-stage:hover {
-  opacity: 0.65;
-}
-.stage-line {
-  height: 4px;
-  border-radius: 3px;
-  background: #dbe3e6;
-  margin-bottom: 5px;
-}
-.production-stage strong {
-  font-size: 1.5rem;
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-.production-stage > span:last-child {
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
-.production-stage.blue .stage-line {
-  background: #c8d9f0;
-}
-.production-stage.orange .stage-line {
-  background: #eab697;
-}
-.production-stage.purple .stage-line {
-  background: #d3c6e6;
-}
-.production-stage.green .stage-line {
-  background: #b8d7bd;
-}
-.production-stage.teal .stage-line {
-  background: #aaccc9;
-}
-.demo-callout {
-  display: flex;
-  gap: 15px;
-  align-items: center;
-  border: 1px dashed #cddcda;
-  border-radius: 12px;
-  background: #f0f5f3;
-  padding: 20px 24px;
-  color: #628077;
-}
-.demo-callout > div {
-  flex: 1;
-}
-.demo-callout strong {
-  font-size: 0.875rem;
-  color: #47635c;
-  font-weight: 600;
-}
-.demo-callout p {
-  font-size: 0.8125rem;
-  margin-top: 2px;
-}
 .table-scroll {
   overflow: auto;
 }
@@ -831,52 +592,6 @@ p {
 .table-actions .MuiIconButton-root {
   color: #819196;
 }
-.orders-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 24px 24px 18px;
-  flex-wrap: wrap;
-}
-.search-field {
-  width: 330px;
-  max-width: 100%;
-}
-.search-field .MuiOutlinedInput-notchedOutline {
-  border-color: #e3e9eb;
-}
-.search-field input {
-  font-size: 0.875rem;
-}
-.orders-filter-actions {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-.status-select {
-  min-width: 175px;
-}
-.status-select select {
-  font-size: 0.875rem;
-  padding-right: 32px !important;
-}
-.view-switch {
-  display: flex;
-  padding: 3px;
-  border: 1px solid #e2e8e9;
-  border-radius: 8px;
-  gap: 3px;
-}
-.view-switch .MuiIconButton-root {
-  border-radius: 5px;
-  padding: 6px;
-  color: #8b999b;
-}
-.view-switch .selected.MuiIconButton-root {
-  background: #edf2f1;
-  color: #355b57;
-}
 .results-caption {
   display: flex;
   align-items: center;
@@ -884,110 +599,6 @@ p {
   padding: 0 25px 18px;
   color: #869398;
   font-size: 0.8125rem;
-}
-.results-caption button {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--orange);
-  font-size: 0.8125rem;
-}
-.kanban-board {
-  display: flex;
-  overflow-x: auto;
-  gap: 15px;
-  padding: 4px 24px 26px;
-  align-items: stretch;
-}
-.kanban-column {
-  background: #f6f8f9;
-  border: 1px solid #edf0f2;
-  border-radius: 10px;
-  min-width: 250px;
-  width: 250px;
-  flex-shrink: 0;
-  padding: 13px;
-}
-.kanban-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.kanban-heading > span {
-  font-size: 0.75rem;
-  color: #91a0a4;
-}
-.kanban-heading .status-badge {
-  font-size: 0.8125rem;
-}
-.kanban-cards {
-  display: grid;
-  gap: 12px;
-  margin-top: 18px;
-}
-.kanban-card {
-  border: 1px solid #e4eaec;
-  border-radius: 9px;
-  padding: 15px;
-  background: #fff;
-  transition:
-    border-color 0.15s,
-    transform 0.15s;
-}
-.kanban-card:hover {
-  border-color: #c6d5d3;
-  transform: translateY(-2px);
-}
-.kanban-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.kanban-card-top > span {
-  font-size: 0.75rem;
-  color: #89989b;
-}
-.kanban-card h3 {
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  margin: 13px 0 5px;
-}
-.kanban-card p {
-  font-size: 0.8125rem;
-  color: #8b969b;
-}
-.kanban-card-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 1px solid #eef1f2;
-  padding-top: 12px;
-  margin-top: 14px;
-  font-size: 0.8125rem;
-  color: #78888b;
-}
-.kanban-card-bottom strong {
-  font-weight: 600;
-  color: #50676a;
-}
-.kanban-empty {
-  text-align: center;
-  font-size: 0.8125rem;
-  color: #98a6a9;
-  padding: 22px 8px;
-  line-height: 1.6;
-}
-.clients-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 23px;
-}
-.clients-toolbar > span {
-  font-size: 0.875rem;
-  color: var(--muted);
 }
 .clients-grid {
   display: grid;
@@ -1549,15 +1160,6 @@ p {
   .main-content {
     padding-top: 42px;
   }
-  .dashboard-hero {
-    min-height: 300px;
-  }
-  .hero-copy h2 {
-    font-size: 2.3rem;
-  }
-  .hero-printer .printer-illustration {
-    max-width: 365px;
-  }
   .auth-story-content {
     padding-top: 60px;
   }
@@ -1585,22 +1187,6 @@ p {
   .topbar {
     padding: 0 28px;
   }
-  .stats-grid {
-    gap: 12px;
-  }
-  .stat-card {
-    padding: 17px 14px;
-  }
-  .stat-card-top {
-    font-size: 0.75rem;
-  }
-  .stat-card > strong {
-    font-size: 1.6rem;
-  }
-  .stat-icon {
-    width: 29px;
-    height: 29px;
-  }
   .order-form-layout,
   .detail-layout {
     grid-template-columns: minmax(0, 1fr) 275px;
@@ -1612,12 +1198,6 @@ p {
   }
   .clients-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .orders-filter-actions {
-    gap: 8px;
-  }
-  .hero-copy {
-    padding-left: 28px;
   }
   .form-grid.three {
     grid-template-columns: 1fr 1fr;
@@ -1636,41 +1216,11 @@ p {
   }
 }
 @media (max-width: 1050px) {
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .stat-card-top {
-    font-size: 0.875rem;
-  }
-  .stat-card > strong {
-    font-size: 1.9rem;
-  }
   .topbar-date {
     display: none;
   }
   .topbar {
     height: 76px;
-  }
-  .hero-copy h2 {
-    font-size: 1.8rem;
-  }
-  .hero-copy p {
-    max-width: 300px;
-  }
-  .hero-printer {
-    width: 39%;
-    min-width: 210px;
-    padding: 0;
-  }
-  .printer-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-  }
-  .production-stages {
-    gap: 10px;
-  }
-  .production-stage > span:last-child {
-    font-size: 0.75rem;
   }
   .order-form-layout,
   .detail-layout {
@@ -1702,18 +1252,6 @@ p {
   }
   .order-table {
     min-width: 750px;
-  }
-  .orders-toolbar {
-    padding: 22px 20px 17px;
-  }
-  .orders-filter-actions {
-    flex-wrap: wrap;
-  }
-  .search-field {
-    width: 100%;
-  }
-  .clients-toolbar .search-field {
-    width: 330px;
   }
   .sidebar-user strong {
     max-width: 99px;
@@ -1765,15 +1303,6 @@ p {
   }
   .page-heading p:not(.eyebrow) {
     font-size: 0.875rem;
-  }
-  .dashboard-hero {
-    min-height: 250px;
-  }
-  .hero-copy {
-    padding: 25px;
-  }
-  .hero-printer {
-    max-width: 280px;
   }
   .app-footer {
     padding-left: 24px;
@@ -1852,70 +1381,6 @@ p {
   .heading-actions .MuiButton-root {
     font-size: 0.8125rem;
   }
-  .hero-copy {
-    padding: 24px 23px;
-  }
-  .hero-copy h2 {
-    font-size: 1.7rem;
-  }
-  .hero-copy p {
-    font-size: 0.8125rem;
-    max-width: 220px;
-  }
-  .hero-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-  }
-  .hero-printer {
-    position: absolute;
-    right: -52px;
-    top: 25px;
-    bottom: 0;
-    width: 220px;
-    min-width: 0;
-    opacity: 0.3;
-    pointer-events: none;
-  }
-  .hero-copy {
-    position: relative;
-    z-index: 2;
-    max-width: 100%;
-  }
-  .hero-copy p {
-    max-width: 245px;
-  }
-  .printer-label {
-    display: none;
-  }
-  .hero-copy .MuiButton-root {
-    font-size: 0.75rem;
-  }
-  .stats-grid {
-    gap: 11px;
-  }
-  .stat-card {
-    padding: 16px 13px;
-  }
-  .stat-card-top {
-    font-size: 0.75rem;
-    align-items: flex-start;
-    min-height: 30px;
-  }
-  .stat-icon {
-    width: 27px;
-    height: 27px;
-  }
-  .stat-icon svg {
-    width: 17px;
-  }
-  .stat-card > strong {
-    font-size: 1.55rem;
-    margin-top: 9px;
-  }
-  .stat-card > p {
-    font-size: 0.75rem;
-    line-height: 1.4;
-  }
   .panel-heading {
     padding: 21px 19px;
   }
@@ -1931,72 +1396,15 @@ p {
     min-width: 60px;
     white-space: nowrap;
   }
-  .production-stages {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px 14px;
-    padding: 0 20px 24px;
-  }
-  .production-stage > span:last-child {
-    font-size: 0.75rem;
-  }
-  .demo-callout {
-    padding: 19px;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .demo-callout > div {
-    flex-basis: calc(100% - 40px);
-  }
-  .demo-callout .MuiButton-root {
-    margin-left: 29px;
-    padding: 4px 9px;
-    min-height: 30px;
-  }
   .clients-grid {
     grid-template-columns: 1fr;
     gap: 16px;
   }
-  .clients-toolbar .search-field {
-    width: 100%;
-    flex: 1;
-  }
-  .clients-toolbar > span {
-    font-size: 0.8125rem;
-    white-space: nowrap;
-  }
   .client-card {
     padding: 21px 20px 0;
   }
-  .orders-toolbar {
-    padding: 20px 16px 16px;
-    gap: 20px;
-  }
-  .orders-filter-actions {
-    width: 100%;
-    gap: 9px;
-  }
-  .status-select {
-    min-width: 0;
-    flex: 1;
-  }
-  .orders-filter-actions > .MuiButton-root {
-    font-size: 0.75rem;
-    padding: 8px 9px;
-  }
-  .orders-filter-actions > .MuiButton-root .MuiButton-startIcon {
-    display: none;
-  }
-  .view-switch {
-    padding: 2px;
-  }
-  .view-switch .MuiIconButton-root {
-    padding: 5px;
-  }
   .results-caption {
     padding: 0 18px 17px;
-  }
-  .kanban-board {
-    padding-inline: 16px;
   }
   .form-section,
   .detail-card {
@@ -2126,12 +1534,6 @@ p {
 .object-thumb small {
   font-size: 0.75rem;
   bottom: 2px;
-}
-.stat-card-top {
-  font-size: 0.875rem;
-}
-.kanban-heading .status-badge {
-  font-size: 0.875rem;
 }
 .sidebar-user strong {
   font-size: 0.875rem;

@@ -5,7 +5,6 @@ import { StoreProvider } from './context/StoreContext';
 import { EmptyState, Loading } from './components/Common';
 import Layout from './components/Layout';
 import AuthPage from './pages/AuthPage';
-import Dashboard from './pages/Dashboard';
 import OrdersPage from './pages/OrdersPage';
 import ClientsPage from './pages/ClientsPage';
 import OrderFormPage from './pages/OrderFormPage';
@@ -30,7 +29,7 @@ export default function App() {
       <Route path="/cadastro" element={<AuthPage register key="register" />} />
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
-          <Route index element={<Dashboard />} />
+          <Route index element={<Navigate to="/encomendas" replace />} />
           <Route path="encomendas" element={<OrdersPage />} />
           <Route path="encomendas/nova" element={<OrderFormPage key="new" />} />
           <Route path="encomendas/:id" element={<OrderDetailPage />} />
@@ -44,7 +43,7 @@ export default function App() {
                 description="Volte para sua oficina e continue de onde parou."
                 action={
                   <Button component={Link} to="/" variant="contained">
-                    Ir para a visão geral
+                    Ir para encomendas
                   </Button>
                 }
               />

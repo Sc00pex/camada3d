@@ -5,7 +5,6 @@ import br.com.camada3d.exception.BusinessException;
 import br.com.camada3d.model.Client;
 import br.com.camada3d.repository.*;
 import java.util.List;
-import java.util.Locale;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,16 +24,10 @@ public class ClientService {
     }
 
     @Transactional(readOnly = true)
-    public List<ClientResponse> list(Long ownerId, String search) {
-        String query = search == null ? "" : search.strip().toLowerCase(Locale.ROOT);
+    public List<ClientResponse> list(Long ownerId) {
         return clients
             .findByOwnerIdOrderByNameAsc(ownerId)
             .stream()
-            .filter(c ->
-                (c.getName() + " " + c.getEmail() + " " + c.getPhone())
-                    .toLowerCase(Locale.ROOT)
-                    .contains(query)
-            )
             .map(ClientResponse::from)
             .toList();
     }

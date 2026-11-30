@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Button, IconButton, InputAdornment, TextField, Tooltip } from '@mui/material';
-import { Plus, Search, Pencil, Trash2, Mail, Phone, Package } from 'lucide-react';
+import { Button, IconButton, Tooltip } from '@mui/material';
+import { Plus, Pencil, Trash2, Mail, Phone, Package } from 'lucide-react';
 import { ConfirmDialog, DataGuard, EmptyState, PageHeading } from '../components/Common';
 import ClientDialog from '../components/ClientDialog';
 import { useStore } from '../context/StoreContext';
@@ -12,14 +12,8 @@ import { initials } from '../utils';
 export default function ClientsPage() {
   const { clients, orders, reload } = useStore();
   const notify = useToast();
-  const [query, setQuery] = useState('');
   const [dialog, setDialog] = useState(null);
   const [deleting, setDeleting] = useState(null);
-  const filtered = clients.filter((c) =>
-    `${c.name} ${c.email} ${c.phone}`
-      .toLocaleLowerCase('pt-BR')
-      .includes(query.toLocaleLowerCase('pt-BR')),
-  );
   const remove = async () => {
     await api.delete(`/api/clients/${deleting.id}`);
     await reload();
@@ -37,30 +31,12 @@ export default function ClientsPage() {
         </Button>
       </PageHeading>
       <DataGuard>
-        <div className="clients-toolbar">
-          <TextField
-            placeholder="Buscar nome, e-mail ou telefone…"
-            className="search-field"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            slotProps={{
-              htmlInput: { 'aria-label': 'Buscar clientes' },
-              input: {
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Search size={18} />
-                  </InputAdornment>
-                ),
-              },
-            }}
-          />
-          <span>
-            {filtered.length} {filtered.length === 1 ? 'cliente' : 'clientes'}
-          </span>
-        </div>
-        {filtered.length ? (
+        <p className="results-caption">
+          {clients.length} {clients.length === 1 ? 'cliente cadastrado' : 'clientes cadastrados'}
+        </p>
+        {clients.length ? (
           <div className="clients-grid">
-            {filtered.map((client, index) => {
+            {clients.map((client, index) => {
               const count = orders.filter((o) => o.client.id === client.id).length;
               return (
                 <article className="client-card" key={client.id}>
@@ -121,23 +97,12 @@ export default function ClientsPage() {
         ) : (
           <section className="panel">
             <EmptyState
-              search={Boolean(clients.length)}
-              title={
-                clients.length
-                  ? 'Nenhum cliente encontrado.'
-                  : 'Conheça quem está do outro lado da criação.'
-              }
-              description={
-                clients.length
-                  ? 'Tente buscar por outro nome ou contato.'
-                  : 'Cadastre os contatos de quem encomenda suas peças.'
-              }
+              title="Conheça quem está do outro lado da criação."
+              description="Cadastre os contatos de quem encomenda suas peças."
               action={
-                !clients.length && (
-                  <Button variant="outlined" onClick={() => setDialog({})}>
-                    Cadastrar primeiro cliente
-                  </Button>
-                )
+                <Button variant="outlined" onClick={() => setDialog({})}>
+                  Cadastrar primeiro cliente
+                </Button>
               }
             />
           </section>

@@ -14,5 +14,4 @@ public interface OrderRepository extends JpaRepository<PrintOrder, Long> {
     Optional<PrintOrder> findByIdAndOwnerId(Long id, Long ownerId);
 
     boolean existsByClientId(Long clientId);
-    boolean existsByOwnerId(Long ownerId);
 }
