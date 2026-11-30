@@ -7,7 +7,9 @@ import java.time.Instant;
 import java.time.LocalDate;
 
 public final class OrderDtos {
+
     private OrderDtos() {}
+
     public record OrderRequest(
         @NotNull Long clientId,
         @NotBlank @Size(min = 2, max = 140) String title,
@@ -22,21 +24,54 @@ public final class OrderDtos {
         @NotNull LocalDate dueDate,
         @NotNull OrderStatus status,
         @Size(max = 300) String modelReference,
-        @Size(max = 2000) String notes) {}
+        @Size(max = 2000) String notes
+    ) {}
+
     public record StatusRequest(@NotNull OrderStatus status) {}
+
     public record OrderResponse(
-        Long id, ClientDtos.ClientResponse client, String title, String description,
-        Material material, String color, Integer quantity, BigDecimal weightGrams,
-        BigDecimal estimatedHours, BigDecimal unitPrice, BigDecimal total,
-        BigDecimal paidAmount, BigDecimal remainingAmount, LocalDate dueDate,
-        OrderStatus status, String modelReference, String notes, Instant createdAt, Instant updatedAt) {
+        Long id,
+        ClientDtos.ClientResponse client,
+        String title,
+        String description,
+        Material material,
+        String color,
+        Integer quantity,
+        BigDecimal weightGrams,
+        BigDecimal estimatedHours,
+        BigDecimal unitPrice,
+        BigDecimal total,
+        BigDecimal paidAmount,
+        BigDecimal remainingAmount,
+        LocalDate dueDate,
+        OrderStatus status,
+        String modelReference,
+        String notes,
+        Instant createdAt,
+        Instant updatedAt
+    ) {
         public static OrderResponse from(PrintOrder order) {
-            return new OrderResponse(order.getId(), ClientDtos.ClientResponse.from(order.getClient()),
-                order.getTitle(), order.getDescription(), order.getMaterial(), order.getColor(),
-                order.getQuantity(), order.getWeightGrams(), order.getEstimatedHours(),
-                order.getUnitPrice(), order.getTotal(), order.getPaidAmount(),
-                order.getTotal().subtract(order.getPaidAmount()), order.getDueDate(),
-                order.getStatus(), order.getModelReference(), order.getNotes(), order.getCreatedAt(), order.getUpdatedAt());
+            return new OrderResponse(
+                order.getId(),
+                ClientDtos.ClientResponse.from(order.getClient()),
+                order.getTitle(),
+                order.getDescription(),
+                order.getMaterial(),
+                order.getColor(),
+                order.getQuantity(),
+                order.getWeightGrams(),
+                order.getEstimatedHours(),
+                order.getUnitPrice(),
+                order.getTotal(),
+                order.getPaidAmount(),
+                order.getTotal().subtract(order.getPaidAmount()),
+                order.getDueDate(),
+                order.getStatus(),
+                order.getModelReference(),
+                order.getNotes(),
+                order.getCreatedAt(),
+                order.getUpdatedAt()
+            );
         }
     }
 }

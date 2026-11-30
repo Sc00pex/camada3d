@@ -8,14 +8,14 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U camada3d -d camada3d"]
+      test: ['CMD-SHELL', 'pg_isready -U camada3d -d camada3d']
       interval: 5s
       timeout: 5s
       retries: 10
   app:
     build: .
     ports:
-      - "127.0.0.1:8080:8080"
+      - '127.0.0.1:8080:8080'
     environment:
       SPRING_PROFILES_ACTIVE: postgres
       DB_HOST: database
